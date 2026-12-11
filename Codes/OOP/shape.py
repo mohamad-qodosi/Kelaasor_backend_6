@@ -1,4 +1,34 @@
-class Rectangle:
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def get_area(self):
+        pass
+
+    @abstractmethod
+    def get_perimeter(self):
+        pass
+
+
+class Parallelogram(Shape): # Motevazi-al-azla
+    def __init__(self, a, b, h):
+        self.a = a
+        self.b = b
+        self.h = h
+
+    def get_area(self):
+        return self.h * self.b
+
+    def get_perimeter(self):
+        return (self.a + self.b) * 2
+
+
+p = Parallelogram(3, 5, 2)
+print(p.get_area())
+print(p.get_perimeter())
+
+
+class Rectangle(Shape):
     def __init__(self, width, height):
         self.width = width
         self.height = height
@@ -15,12 +45,12 @@ class Rectangle:
 
 class Square(Rectangle):
     def __init__(self, side_length):
-        super().__init__(side_length, side_length)
+        super().__init__(height=side_length, width=side_length)
 
     def print(self):
         print(f"Square ({self.width} x {self.height})")
 
-class Circle:
+class Circle(Shape):
     def __init__(self, radius):
         self.radius = radius
 
